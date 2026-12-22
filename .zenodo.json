@@ -1,0 +1,19 @@
+{
+  "title": "2D Geodesic Flow-Integral Transport Passage and Integral-Data X-Ray Tensor Tomography in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization of the geodesic flow-integral transport passage and integral-data scalar, Pestov-Uhlmann 2-tensor, and Paternain-Salo-Uhlmann m-tensor geodesic X-ray injectivity on non-positively curved conformal squares, with flat and strictly negatively curved non-vacuity witnesses.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "geodesic X-ray transform",
+    "Pestov identity",
+    "tensor tomography",
+    "inverse problems"
+  ]
+}

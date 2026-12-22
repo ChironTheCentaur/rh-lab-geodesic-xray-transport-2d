@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 2D Geodesic Flow-Integral Transport Passage and Integral-Data X-Ray Tensor Tomography
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization closing the full geodesic
+    flow-integral transport passage and proving true integral-data geodesic X-ray injectivity for
+    scalars, symmetric 2-tensors (Pestov-Uhlmann 2005), and arbitrary-order symmetric m-tensors
+    (Paternain-Salo-Uhlmann 2013) on non-positively curved (K <= 0) conformal squares
+    ([-L/2, L/2]^2, e^{2 mu(x, y)} (dx^2 + dy^2)). Starting solely from vanishing geodesic line
+    integrals int_{-T}^T F(phi_t(p)) dt = 0 (with zero assumed transport solution and zero corner
+    kinks), the formalization constructs the global C^n ODE flow via Picard-Lindelof and
+    inductive bump-cutoff variational differentiation, builds a global C^3 2pi-periodic
+    Pestov-admissible transport solution u solving X_mu u = -F everywhere on R^3, and proves:
+    (1) the geodesic flow-integral transport passage; (2) scalar geodesic X-ray injectivity from
+    vanishing integrals; (3) Pestov-Uhlmann symmetric 2-tensor solenoidal injectivity recovering a
+    C^3 potential 1-form w vanishing on the square boundary with f = d^s w; (4) Paternain-Salo-Uhlmann
+    arbitrary-order m-tensor Fourier-degree bound from vanishing integrals; and (5)-(6) explicit
+    non-vacuity witnesses verifying every bounded-C^3, convexity, curvature, and escape-time
+    hypothesis simultaneously on both the flat metric mu = 0 and the genuinely curved everywhere
+    strictly negative-curvature (K < 0) conformal metric mu_eps(x, y) = eps log(1 + x^2 + y^2)
+    for all 0 < eps <= 1/4 and L > 0.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  - math.DS
+  msc2020:
+  - 53C65
+  - 35R30
+  - 37D40
+sources:
+- title: Two dimensional compact simple Riemannian manifolds are boundary distance rigid
+  authors:
+  - Leonid Pestov
+  - Gunther Uhlmann
+  type: paper
+  location: Annals of Mathematics 161 (2005), no. 2, 1093-1110; doi:10.4007/annals.2005.161.1093
+  relationship: formalizes
+  author_endorsement: n/a
+  note: 'Formalizes the 2D Pestov energy identity, scalar geodesic X-ray injectivity, and
+    symmetric 2-tensor solenoidal geodesic X-ray injectivity directly from vanishing geodesic line
+    integrals on non-positively curved (K <= 0) geodesically convex conformal squares
+    ([-L/2, L/2]^2, e^{2 mu} I_2) with uniform escape time and globally C^3 bounded geodesic
+    vector field (proved non-vacuous on both flat and strictly negatively curved K < 0 metrics).
+    General curved simple manifolds with arbitrary (possibly positive) curvature and general smooth
+    boundaries are outside the scope of these six compared theorems.'
+- title: Tensor tomography on surfaces
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Inventiones mathematicae 193 (2013), no. 1, 229-247; doi:10.1007/s00222-012-0432-1
+  relationship: formalizes
+  author_endorsement: n/a
+  note: 'Formalizes the arbitrary-order m-tensor geodesic X-ray Fourier-degree bound
+    (paternain_salo_uhlmann_tensor_xray_integral_data_2D) directly from vanishing geodesic line
+    integrals on non-positively curved (K <= 0) geodesically convex conformal squares
+    ([-L/2, L/2]^2, e^{2 mu} I_2): a C^3 2pi-periodic F of fiberwise Fourier degree <= m vanishing
+    outside (-L/2, L/2)^2 x R with vanishing geodesic integrals admits a C^3 Pestov-admissible
+    potential u of fiberwise Fourier degree < max(m, 1) satisfying X_mu u = -F.'
+completeness:
+  scope: complete
+  note: 'All six compared theorem proofs in Palomar/Solution.lean and all supporting theorems in
+    GeodesicFlowXRayPassage2D.lean and CurvedBoundaryRigidityPestov.lean verify with zero sorry,
+    zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+    Palomar/Challenge.lean contains six deliberate sorry placeholders checked against
+    Palomar/Solution.lean.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Built global C^n ODE flow smooth dependence via Picard-Lindelof and inductive
+      bump-cutoff variational differentiation, proved the geodesic flow-integral transport passage
+      solving X_mu u = -F without corner kinks, coupled it to the 2D Pestov identity for scalar,
+      2-tensor, and m-tensor integral-data X-ray injectivity, and constructed explicit flat and
+      strictly negative-curvature non-vacuity witnesses.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
+    checked by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/
+    include verbatim Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and
+    LICENSE.atlas).
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Relative to Pestov-Uhlmann
+    (2005) and Paternain-Salo-Uhlmann (2013), the formalized theorems work on conformal squares
+    ([-L/2, L/2]^2, e^{2 mu(x, y)} (dx^2 + dy^2)) with non-positive Gaussian curvature K <= 0,
+    globally bounded C^3 geodesic vector field, geodesic square convexity, and uniform escape time
+    for C^3 fields vanishing outside (-L/2, L/2)^2 (explicitly verified non-vacuous on both flat
+    metrics and the strictly negative-curvature family mu_eps(x, y) = eps log(1 + x^2 + y^2)),
+    rather than general smooth simple surfaces with possibly positive curvature.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings,
+    and all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: GeodesicXRayTransport2DChallenge
+  statements:
+  - source: Geodesic flow-integral transport passage from vanishing X-ray integrals to global C^3 Pestov-admissible transport solutions
+    lean: GeodesicXRayTransport2DChallenge.geodesic_flow_transport_solution_of_vanishing_xray
+    module: Palomar.Solution
+    status: proved
+    note: Delegates via Picard-Lindelof ODE uniqueness to GeodesicFlowXRayPassage2D.geodesic_flow_transport_solution_of_vanishing_xray.
+  - source: Scalar geodesic X-ray injectivity from vanishing geodesic integrals on non-positively curved conformal squares
+    lean: GeodesicXRayTransport2DChallenge.geodesic_xray_injective_integral_data_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GeodesicFlowXRayPassage2D.geodesic_xray_injective_integral_data_2D.
+  - source: Pestov-Uhlmann (2005) symmetric 2-tensor solenoidal geodesic X-ray injectivity from vanishing integrals
+    lean: GeodesicXRayTransport2DChallenge.pestov_uhlmann_2tensor_xray_injective_integral_data_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GeodesicFlowXRayPassage2D.pestov_uhlmann_2tensor_xray_injective_integral_data_2D.
+  - source: Paternain-Salo-Uhlmann (2013) arbitrary-order m-tensor geodesic X-ray Fourier-degree bound from vanishing integrals
+    lean: GeodesicXRayTransport2DChallenge.paternain_salo_uhlmann_tensor_xray_integral_data_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GeodesicFlowXRayPassage2D.paternain_salo_uhlmann_tensor_xray_integral_data_2D.
+  - source: Flat-metric non-vacuity witness for geodesic flow, convexity, curvature, and escape-time hypotheses
+    lean: GeodesicXRayTransport2DChallenge.flat_metric_satisfies_flow_hypotheses
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GeodesicFlowXRayPassage2D.flat_metric_satisfies_flow_hypotheses.
+  - source: Strictly negatively curved (K < 0) conformal metric non-vacuity witness mu_eps(x, y) = eps log(1 + x^2 + y^2)
+    lean: GeodesicXRayTransport2DChallenge.hypConfFactor_satisfies_flow_hypotheses
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GeodesicFlowXRayPassage2D.hypConfFactor_satisfies_flow_hypotheses.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

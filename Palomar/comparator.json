@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "GeodesicXRayTransport2DChallenge.geodesic_flow_transport_solution_of_vanishing_xray",
+    "GeodesicXRayTransport2DChallenge.geodesic_xray_injective_integral_data_2D",
+    "GeodesicXRayTransport2DChallenge.pestov_uhlmann_2tensor_xray_injective_integral_data_2D",
+    "GeodesicXRayTransport2DChallenge.paternain_salo_uhlmann_tensor_xray_integral_data_2D",
+    "GeodesicXRayTransport2DChallenge.flat_metric_satisfies_flow_hypotheses",
+    "GeodesicXRayTransport2DChallenge.hypConfFactor_satisfies_flow_hypotheses"
+  ],
+  "definition_names": [
+    "GeodesicXRayTransport2DChallenge.e2",
+    "GeodesicXRayTransport2DChallenge.mk3",
+    "GeodesicXRayTransport2DChallenge.mk2",
+    "GeodesicXRayTransport2DChallenge.xy2",
+    "GeodesicXRayTransport2DChallenge.dR",
+    "GeodesicXRayTransport2DChallenge.d2",
+    "GeodesicXRayTransport2DChallenge.gaussCurv2D",
+    "GeodesicXRayTransport2DChallenge.vfX",
+    "GeodesicXRayTransport2DChallenge.geodesicVecField",
+    "GeodesicXRayTransport2DChallenge.IsBoundedContDiff",
+    "GeodesicXRayTransport2DChallenge.IsGeodesicFlow2D",
+    "GeodesicXRayTransport2DChallenge.IsGeodesicallyConvexSquare",
+    "GeodesicXRayTransport2DChallenge.HasUniformEscapeTime",
+    "GeodesicXRayTransport2DChallenge.IsPestovAdmissible",
+    "GeodesicXRayTransport2DChallenge.twoTensorEval",
+    "GeodesicXRayTransport2DChallenge.VanishesBox2D",
+    "GeodesicXRayTransport2DChallenge.symCovDeriv2D",
+    "GeodesicXRayTransport2DChallenge.fourierCosMode",
+    "GeodesicXRayTransport2DChallenge.fourierSinMode",
+    "GeodesicXRayTransport2DChallenge.hypConfFactor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
